@@ -1,0 +1,26 @@
+better_getkey: false
+
+enable_syscall:
+  - Bdisp_AllClr_VRAM
+  - Bdisp_DDRegisterSelect
+  - Bdisp_DefineDMARange
+  - Bdisp_EnableColor
+  - Bdisp_PutDisp_DD
+  - Bdisp_WriteDDRegister3_bit7
+  - Bfile_CloseFile_OS
+  - Bfile_CreateEntry_OS
+  - Bfile_DeleteEntry
+  - Bfile_FindClose
+  - Bfile_FindFirst
+  - Bfile_FindNext
+  - Bfile_GetFileSize_OS
+  - Bfile_NameToStr_ncpy
+  - Bfile_OpenFile_OS
+  - Bfile_ReadFile_OS
+  - Bfile_StrToName_ncpy
+  - Bfile_WriteFile_OS
+  - GetVRAMAddress
+  - OS_InnerWait_ms
+  - PrintMiniMini
+  - RTC_GetTicks
+  - sys_free

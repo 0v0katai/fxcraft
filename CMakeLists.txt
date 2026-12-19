@@ -3,6 +3,15 @@ project(fxcraft LANGUAGES C ASM VERSION "05.00.0000")
 
 include(GenerateG3A)
 include(Fxconv)
+include(FetchContent)
+
+set(ENABLE_SYSCALL_YAML
+  "${CMAKE_CURRENT_SOURCE_DIR}/enable_syscall.yaml"
+  CACHE FILEPATH "" FORCE)
+FetchContent_Declare(libsyscall
+  GIT_REPOSITORY https://github.com/0v0katai/libsyscall
+  GIT_TAG main)
+FetchContent_MakeAvailable(libsyscall)
 
 set(SOURCES
   src/fxlibc_hal.c
@@ -38,11 +47,10 @@ target_compile_options(fxcraft PRIVATE
   -flto=auto -fno-strict-aliasing -DNDEBUG
   -Wno-implicit-function-declaration)
 
-set(LINKER "${CMAKE_CURRENT_SOURCE_DIR}/prizm.ld")
 target_link_options(fxcraft PRIVATE
-  -L ${CMAKE_CURRENT_SOURCE_DIR} -T ${LINKER}
+  -T "${CMAKE_CURRENT_SOURCE_DIR}/prizm.ld"
   -Wl,-print-memory-usage -Wl,-Map=map -Wl,-gc-sections)
-target_link_libraries(fxcraft PRIVATE -lc -lgcc -lsyscall-${PLATFORM})
+target_link_libraries(fxcraft PRIVATE -lc -lgcc syscall-${PLATFORM})
 
 if("${FXSDK_PLATFORM_LONG}" STREQUAL fxCG50)
   generate_g3a(TARGET fxcraft OUTPUT "Minecraft-fx.g3a"
