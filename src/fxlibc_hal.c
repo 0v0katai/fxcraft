@@ -26,8 +26,3 @@ void fxlibc_hal_free(void *ptr)
 {
     return sys_free(ptr);
 }
-
-void *fxlibc_hal_realloc(void *ptr, size_t size)
-{
-    return sys_realloc(ptr, size);
-}
